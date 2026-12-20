@@ -1,320 +1,355 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Jack Krolik Portfolio</title>
-  <link rel="stylesheet" href="./css/style.css" />
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jack Krolik</title>
+<meta name="description" content="Jack Krolik. Researching neuroscience at UCSF. Writing, papers, and experience.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: one left-aligned text column on an empty page; a full-width trace under the header, echoed once by a still, horizontal path for experience. */
+:root {
+  --bg: #ffffff;
+  --ink: #111312;
+  --muted: #747a76;
+  --rule: #e6e8e6;
+  --trace: #111312;
+  --font: "Hanken Grotesk", "Helvetica Neue", Arial, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --bg: #0f1110; --ink: #eceeec; --muted: #8d938f; --rule: #232725; --trace: #eceeec; color-scheme: dark; }
+}
+:root[data-theme="dark"] { --bg: #0f1110; --ink: #eceeec; --muted: #8d938f; --rule: #232725; --trace: #eceeec; color-scheme: dark; }
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font); font-size: 17px; line-height: 1.55; }
+a { color: inherit; text-decoration: none; border-bottom: 1px solid var(--rule); transition: border-color .15s; }
+a:hover { border-bottom-color: var(--ink); }
+a:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+p { margin: 0; }
+
+.wrap { max-width: 760px; margin: 0 auto; padding: 0 24px; }
+header .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px 28px; padding-top: 32px; }
+.name { font-weight: 600; border: 0; }
+nav { display: flex; flex-wrap: wrap; gap: 6px 22px; font-size: 0.9375rem; }
+nav a { border-bottom-color: transparent; }
+
+#trace { display: block; width: 100%; height: 240px; touch-action: pan-y; }
+
+.lead { font-size: 1.625rem; line-height: 1.3; font-weight: 500; letter-spacing: -0.012em; max-width: 24ch; text-wrap: balance; }
+.sub { margin-top: 14px; color: var(--muted); max-width: 52ch; }
+
+main { display: flex; flex-direction: column; gap: 68px; padding-bottom: 96px; }
+section { scroll-margin-top: 24px; }
+h2 { font-size: 0.8125rem; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin: 0 0 10px; }
+
+/* Writing */
+.pub { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 24px; margin-bottom: 14px; }
+.pub strong { font-size: 1.25rem; font-weight: 500; letter-spacing: -0.01em; }
+.pub p { color: var(--muted); max-width: 46ch; flex-basis: 100%; }
+.go { font-size: 0.9375rem; white-space: nowrap; border-bottom-color: var(--ink); }
+
+.list { list-style: none; margin: 0; padding: 0; }
+.list li { display: grid; grid-template-columns: 6rem minmax(0, 1fr); gap: 4px 20px; padding: 14px 0; border-top: 1px solid var(--rule); }
+.list li:last-child { border-bottom: 1px solid var(--rule); }
+.when { color: var(--muted); font-variant-numeric: tabular-nums; font-size: 0.9375rem; padding-top: 1px; }
+.what b { font-weight: 500; }
+.what a { border-bottom-color: transparent; }
+.what a:hover { border-bottom-color: var(--ink); }
+.what span { display: block; color: var(--muted); font-size: 0.9375rem; }
+
+/* About */
+.about { display: flex; flex-direction: column; gap: 14px; max-width: 60ch; }
+
+/* Path */
+.path-head { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 6px; }
+.path-head h2 { margin: 0; }
+.steps { display: flex; gap: 8px; }
+.steps button {
+  width: 32px; height: 32px; border-radius: 50%; border: 1px solid var(--rule); background: var(--bg); color: var(--ink);
+  font: inherit; font-size: 0.9375rem; line-height: 1; cursor: pointer; transition: border-color .15s;
+}
+.steps button:hover:not(:disabled) { border-color: var(--ink); }
+.steps button:disabled { color: var(--rule); cursor: default; }
+.steps button:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+.scroller {
+  --pad: max(24px, calc((100% - 760px) / 2 + 24px));
+  overflow-x: auto; scroll-snap-type: x proximity; scroll-padding-left: var(--pad);
+  scrollbar-width: thin; scrollbar-color: var(--rule) transparent; padding-bottom: 14px;
+}
+.scroller:focus-visible { outline: 2px solid var(--ink); outline-offset: -2px; }
+.path { position: relative; display: flex; width: max-content; list-style: none; margin: 0; padding: 14px 120px 0 var(--pad); }
+.path svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
+.path svg path { fill: none; stroke: var(--ink); stroke-width: 1.25; stroke-linecap: round; }
+.path svg .tail { stroke-dasharray: 2 6; }
+.stop { position: relative; flex: 0 0 236px; min-width: 0; padding-right: 32px; scroll-snap-align: start; }
+.stop:last-child { flex-basis: 204px; padding-right: 0; }
+.track { display: block; height: 52px; }
+.dot { position: relative; z-index: 1; display: block; width: 11px; height: 11px; top: 4px; border-radius: 50%; background: var(--bg); border: 1.25px solid var(--ink); }
+.stop:nth-child(odd) .dot { top: 30px; }
+.stop.now .dot { background: var(--ink); }
+.stop.side .dot { width: 7px; height: 7px; margin-left: 2px; }
+.stop .when { display: block; }
+.stop b { display: block; font-weight: 500; line-height: 1.35; margin-top: 2px; }
+.stop .where { display: block; color: var(--muted); }
+
+/* Contact */
+.contact { display: flex; flex-wrap: wrap; gap: 8px 26px; margin: 0; padding: 0; list-style: none; }
+
+@media (max-width: 520px) {
+  body { font-size: 16px; }
+  .wrap { padding: 0 18px; }
+  #trace { height: 180px; }
+  .lead { font-size: 1.375rem; }
+  .list li { grid-template-columns: 1fr; }
+  .scroller { --pad: 18px; }
+  .stop { flex-basis: 216px; padding-right: 26px; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } a, .steps button { transition: none; } }
+</style>
 </head>
 <body>
-  <!-- Header and Navigation -->
-  <header id="header">
-    <div class="container">
-      <nav>
-        <a href="#home" class="logo">Jack Krolik's Portfolio</a>
-        <ul class="nav-links" id="nav-links">
-            <li><a href="#home" class="active">Home</a></li>
-            <li><a href="#about">About</a></li>
-            <li><a href="#experience">Experience</a></li>
-            <li><a href="#projects">Projects, Publications & Research</a></li>
-            <li><a href="#highlights">Highlights</a></li>
-            <li><a href="#contact">Contact</a></li>
-          </ul>          
-        <button class="mobile-nav-toggle" id="mobile-nav-toggle">☰</button>
-      </nav>
-    </div>
-  </header>
-
-  <!-- Hero Section -->
-  <section id="home">
-    <div class="container">
-      <div class="hero-flex">
-        <div class="hero-text">
-          <h1 class="hero-title">Welcome, I'm <span>Jack Krolik</span></h1>
-          <p class="hero-subtitle">Building tools at the intersection of data science and brain health.</p>
-          <a href="#contact" class="btn">Get in Touch</a>
-        </div>
-        <div class="hero-image">
-          <img src="./images/Headshot.png" alt="Jack Krolik Profile Photo" />
-        </div>
-      </div>
-      
-      <div class="scroll-down-indicator">
-        <a href="#about" aria-label="Scroll down">
-          ↓
-        </a>
-      </div>
-    </div>
-  </section>
-
-    <!-- About Section -->
-    <section id="about">
-      <div class="container">
-        <h2 class="section-title">About Me</h2>
-        <div class="about-content">
-          <div class="about-text">
-            <p>I’m Jack Krolik, a Neuroscience and Data Science graduate from Northeastern University, Class of May 2025. I’m currently a Research Data Analyst at UCSF in Dr. Joline Fan’s lab, where I focus on computational neuroscience and clinical EEG research. I’ve always been drawn to using technology to improve people’s lives, especially in brain health and medicine. Over time, that interest has turned into a clear mission: build tools that move research out of theory and into real clinical impact.</p>
-            <p>My fascination with the brain started back in high school. I joined a mental health club and found myself reading books like <em>Grit</em> by Angela Duckworth, which sparked something in me. Then, during my freshman year of college, I got a concussion. To recover, I started using exercise to increase blood flow and support my recovery, and it worked better than I expected. That experience made the science personal. It pushed me to understand how tightly the brain and body are connected, and how much room there is to design better interventions.</p>
-            <p>Around the same time, I became obsessed with data through fitness tracking. I loved quantifying performance, testing hypotheses on myself, and watching trends shift over weeks and months. That mindset naturally expanded into data science. I realized that if you combine rigorous analytics with neuroscience, you are not just describing the brain, you are building systems that can decode and eventually interface with it.</p>
-            <p>At UCSF, I work with large-scale intracranial EEG datasets from epilepsy patients, including over 1,000 hours of recordings. I’ve built deep learning pipelines, including CNN-LSTM architectures with multi-head attention, to classify sleep stages and identify pathological neural activity. The models significantly improved performance over baseline approaches, and we are preparing the work for publication while making the code reproducible and extensible for other researchers. Much of my focus now is on robustness, generalization across datasets, and translating models into clinically meaningful tools.</p>
-            <p>Before UCSF, I worked at Northeastern’s Brain ImPACT Lab, helping lead exercise interventions for individuals recovering from traumatic brain injuries. I assisted with EEG and MRI sessions and analyzed how structured physical activity influences recovery trajectories. Working directly with participants grounded the research in something real. It reminded me that behind every dataset is a person trying to get their life back.</p>
-            <p>I’ve also spent time in industry. At Suki AI, I led the launch of a web-based medical calculator for clinicians and built an LLM-powered evaluation system that reduced medical review time by 96%. At MasterControl, I developed a regulatory compliance chatbot using Neo4j, Mistral-7B, and retrieval-augmented generation, cutting response time by 75% and presenting the work at a major industry summit. Those experiences taught me how to ship, iterate fast, and think in terms of user impact, not just model performance.</p>
-            <p>Looking ahead, I’m excited by opportunities that sit at the intersection of neuroscience, machine learning, and real-world deployment. That could mean continuing in industry, stepping into product-driven technical leadership, or eventually pursuing a PhD if it enables me to push the frontier of brain-computer interfaces and neuroengineering. Wherever I go, I want to work on problems that matter and build systems that genuinely expand what is possible in brain health and human performance.</p>
-          </div>
-          <div class="about-image">
-            <img src="./images/PersonalPhoto.jpg" alt="Personal Photo">
-          </div>
-        </div>
-      </div>
-    </section>
-    
-
-  <!-- Experience Section -->
-  <section id="experience">
-    <div class="container">
-      <h2 class="section-title">Experience</h2>
-      <div class="timeline">
-        <div class="timeline-item">
-          <div class="timeline-content">
-            <p class="timeline-date">Sept 2025 – Present</p>
-            <h3 class="timeline-title">Research Data Analyst</h3>
-            <p>UCSF, Neuropsychiatry Lab</p>
-            <ul>
-              <li>Developed CNN-LSTM deep learning pipeline for iEEG-based sleep staging.</li>
-              <li>Improved classification accuracy by 15% using custom attention modules.</li>
-              <li>Preparing open-source release and peer-reviewed publication.</li>
-            </ul>
-          </div>
-          <div class="timeline-dot"></div>
-        </div>
-
-        <div class="timeline-item">
-          <div class="timeline-content">
-            <p class="timeline-date">May 2024 – Sept 2025</p>
-            <h3 class="timeline-title">Computational Neuroscience Research Volunteer</h3>
-            <p>UCSF, Neuropsychiatry Lab</p>
-            <ul>
-              <li>Built large-scale iEEG analysis pipelines across 1,000+ hours of patient recordings.</li>
-              <li>Prototyped deep learning approaches for sleep staging and pathological activity detection.</li>
-              <li>Transitioned into a full-time Research Data Analyst role on the same team.</li>
-            </ul>
-          </div>
-          <div class="timeline-dot"></div>
-        </div>
-
-        <div class="timeline-item">
-          <div class="timeline-content">
-            <p class="timeline-date">Aug 2024 – Dec 2024</p>
-            <h3 class="timeline-title">Data Engineer</h3>
-            <p>MasterControl, Salt Lake City, UT</p>
-            <ul>
-              <li>Built a regulatory chatbot using Neo4j, Mistral-7B, and RAG, reducing FDA query response times by 75%.</li>
-              <li>Developed an AI-powered QA exam generator that cut manual curation time by 70%.</li>
-              <li>Presented innovations to 1,000+ professionals at the 2024 Masters Summit.</li>
-            </ul>
-          </div>
-          <div class="timeline-dot"></div>
-        </div>
-
-        <div class="timeline-item">
-          <div class="timeline-content">
-            <p class="timeline-date">May 2024 – Aug 2024</p>
-            <h3 class="timeline-title">Product Manager Intern</h3>
-            <p>Suki.AI, Redwood City, CA</p>
-            <ul>
-              <li>Led development of a web-based medical calculator for clinicians.</li>
-              <li>Built an LLM evaluation system using GPT-4, reducing manual review by 96%.</li>
-              <li>First author on a publication optimizing LLMs for medical Q&A workflows.</li>
-            </ul>
-          </div>
-          <div class="timeline-dot"></div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Projects Section (Hidden for now, renamed and Brain ImPACT Lab moved here) -->
-<section id="projects">
-    <div class="container">
-      <h2 class="section-title">Projects, Publications & Research</h2>
-      <div class="projects-grid">
-        <div class="project-card">
-          <div class="project-content">
-            <h3 class="project-title">Brain ImPACT Lab</h3>
-            <p>Undergraduate Research Assistant at Northeastern University (Sept 2024 – Present).</p>
-            <ul>
-              <li>Led TBI patient interventions 3x weekly in a 12-week program to assess cognitive recovery.</li>
-              <li>Supported EEG, MRI, and VO₂ Max evaluations and refined data collection protocols.</li>
-              <li>Collaborated with an interdisciplinary team to optimize research and improve data quality.</li>
-            </ul>
-          </div>
-        </div>
-  
-        <div class="project-card">
-          <div class="project-content">
-            <h3 class="project-title">Publication: LLMs for Medical Q&A Evaluation</h3>
-            <p><strong>Krolik, J.</strong>, Mahal, H., Ahmad, F., Trivedi, G., & Saket, B. (2024). "<em>Towards Leveraging Large Language Models for Automated Medical Q&A Evaluation</em>." <a href="https://arxiv.org/abs/2409.01941" target="_blank">arXiv:2409.01941 [cs.CL]</a>.</p>
-            <ul>
-              <li>First author publication demonstrating a 96% reduction in medical Q&A evaluation time using LLM-based automation.</li>
-              <li>Achieved 85% agreement with physician reviewers and reduced evaluation costs by 90%.</li>
-              <li>Presented novel methodology for automating evaluation processes in clinical NLP tasks.</li>
-            </ul>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Interests & Highlights Section -->
-<section id="highlights">
-    <div class="container">
-      <h2 class="section-title">Interests, Accomplishments & Current Work</h2>
-      <div class="projects-grid">
-        <div class="project-card">
-          <div class="project-content">
-            <h3 class="project-title">🏊‍♂️ 2022 IRONMAN 70.3 – Salem, Oregon</h3>
-            <p>Successfully completed the Half Ironman triathlon, a 70.3-mile endurance event combining swimming, cycling, and running. This experience strengthened my mindset, goal-setting discipline, and understanding of human performance optimization.</p>
-          </div>
-        </div>
-  
-        <div class="project-card">
-          <div class="project-content">
-            <h3 class="project-title">✍️ The Monthly Jack</h3>
-            <p>My Substack, where I write monthly on neuroscience, data science, and the ideas I'm chewing on between them.</p>
-            <p><a href="https://themonthlyjack.substack.com/" target="_blank" rel="noopener">Read & subscribe →</a></p>
-          </div>
-        </div>
-
-        <div class="project-card">
-          <div class="project-content">
-            <h3 class="project-title">📬 Favorite Newsletters & Blogs</h3>
-            <ul>
-              <li><strong>Not Boring</strong> – Packy Mccormick</li>
-              <li><strong>Slate Star Codex</strong> – Scott Alexander</li>
-              <li><strong>Morning Brew </strong> – Daily updates on tech, business, and current events.</li>
-            </ul>
-          </div>
-        </div>
-  
-        <div class="project-card">
-          <div class="project-content">
-            <h3 class="project-title">💪 Personal Trainer – YMCA</h3>
-            <p>Worked as a certified personal trainer at the YMCA, where I guided clients in strength training, cardiovascular health, and performance tracking. This role deepened my interest in the brain-body connection and gave me insight into motivating behavior change at an individual level.</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-  
-
-  <!-- Contact Section -->
-  <!-- <section id="contact">
-    <div class="container">
-      <h2 class="section-title">Contact Me</h2>
-      <div class="contact-content">
-        <form class="contact-form">
-          <div class="form-group">
-            <label for="name">Name</label>
-            <input type="text" id="name" class="form-control" required />
-          </div>
-          <div class="form-group">
-            <label for="email">Email</label>
-            <input type="email" id="email" class="form-control" required />
-          </div>
-          <div class="form-group">
-            <label for="subject">Subject</label>
-            <input type="text" id="subject" class="form-control" required />
-          </div>
-          <div class="form-group">
-            <label for="message">Message</label>
-            <textarea id="message" class="form-control" required></textarea>
-          </div>
-          <button type="submit" class="btn">Send Message</button>
-        </form>
-        <div class="contact-info">
-          <div class="contact-item">
-            <span class="contact-icon">📧</span>
-            <div>
-              <h3>Email</h3>
-              <p>jackrkrolik@gmail.com</p>
-            </div>
-          </div>
-          <div class="contact-item">
-            <span class="contact-icon">🔗</span>
-            <div>
-              <h3>Social</h3>
-              <p><a href="https://www.linkedin.com/in/jack-krolik/">LinkedIn</a></p>
-              <p><a href="https://github.com/jack-krolik">GitHub</a></p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section> -->
-  <!-- Contact Section -->
-<section id="contact">
-  <div class="container">
-    <h2 class="section-title">Contact Me</h2>
-    <div class="contact-content">
-      <form class="contact-form" id="contact-form" action="https://formspree.io/f/xgvalrkg" method="POST">
-        <div class="form-group">
-          <label for="name">Name</label>
-          <input type="text" id="name" name="name" class="form-control" required />
-        </div>
-        <div class="form-group">
-          <label for="email">Email</label>
-          <input type="email" id="email" name="_replyto" class="form-control" required />
-        </div>
-        <div class="form-group">
-          <label for="subject">Subject</label>
-          <input type="text" id="subject" name="subject" class="form-control" required />
-        </div>
-        <div class="form-group">
-          <label for="message">Message</label>
-          <textarea id="message" name="message" class="form-control" required></textarea>
-        </div>
-
-        <!-- Optional redirect after submission -->
-        <!-- <input type="hidden" name="_next" value="https://yourdomain.com/thank-you.html"> -->
-
-        <button type="submit" class="btn">Send Message</button>
-        <div id="form-status" class="form-status-message" style="margin-top: 1rem;"></div>
-      </form>
-
-      <div class="contact-info">
-        <div class="contact-item">
-          <span class="contact-icon">📧</span>
-          <div>
-            <h3>Email</h3>
-            <p>jackrkrolik@gmail.com</p>
-          </div>
-        </div>
-        <div class="contact-item">
-          <span class="contact-icon">🔗</span>
-          <div>
-            <h3>Social</h3>
-            <p><a href="https://www.linkedin.com/in/jack-krolik/">LinkedIn</a></p>
-            <p><a href="https://github.com/jack-krolik">GitHub</a></p>
-            <p><a href="https://themonthlyjack.substack.com/" target="_blank" rel="noopener">Substack</a></p>
-          </div>
-        </div>
-      </div>
-    </div>
+<header>
+  <div class="wrap">
+    <a class="name" href="#top" id="top">Jack Krolik</a>
+    <nav aria-label="Sections"><a href="#writing">Writing</a><a href="#about">About</a><a href="#papers">Papers</a><a href="#path">Path</a><a href="#contact">Contact</a></nav>
   </div>
-</section>
+</header>
 
-  <!-- Footer -->
-  <footer>
-    <div class="container">
-      <div class="social-links">
-        <a href="https://www.linkedin.com/in/jack-krolik/" class="social-link">LinkedIn</a>
-        <a href="https://github.com/jack-krolik" class="social-link">GitHub</a>
-        <a href="https://themonthlyjack.substack.com/" class="social-link" target="_blank" rel="noopener">Substack</a>
-      </div>
-      <p class="footer-text">© 2025 Jack Krolik. All rights reserved.</p>
+<canvas id="trace" aria-hidden="true"></canvas>
+
+<main>
+  <section>
+    <div class="wrap">
+      <p class="lead">Researching neuroscience.</p>
+      <p class="sub">I work with recordings of electrical activity from the human brain and try to work out what they mean.</p>
     </div>
-  </footer>
+  </section>
 
-  <script src="./js/main.js"></script>
+  <section id="writing">
+    <div class="wrap">
+      <h2>Writing</h2>
+      <div class="pub">
+        <strong>The Monthly Jack</strong>
+        <a class="go" href="https://themonthlyjack.substack.com/" target="_blank" rel="noopener">Read and subscribe</a>
+        <p>A monthly newsletter about neuroscience, what I've been reading, and what I'm seeing in the lab.</p>
+      </div>
+      <ul class="list" id="posts">
+        <li><span class="when">Dec 2026</span><span class="what"><b><a href="https://themonthlyjack.substack.com/p/lots-to-process" target="_blank" rel="noopener">Lots to Process</a></b><span>Your brain takes in far more than you ever experience</span></span></li>
+        <li><span class="when">Nov 2026</span><span class="what"><b><a href="https://themonthlyjack.substack.com/p/matter-for-the-mind" target="_blank" rel="noopener">Matter for the Mind</a></b><span>Innovations in brain-computer interfaces</span></span></li>
+        <li><span class="when">Oct 2026</span><span class="what"><b><a href="https://themonthlyjack.substack.com/p/short-sleepers-passionate-pursuits" target="_blank" rel="noopener">Short Sleepers, Passionate Pursuits</a></b><span>The genes behind natural short sleep, a hard year to apply to PhD programs, and why I'm applying anyway.</span></span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="wrap">
+      <h2>About</h2>
+      <div class="about">
+        <p>I graduated from Northeastern University in May 2025 with a degree in Neuroscience and Data Science, and I'm now a Research Data Analyst at UCSF in Dr. Joline Fan's lab. Most of my time goes to intracranial EEG from epilepsy patients, over 1,000 hours of recordings, and to deep learning models that classify sleep stages and pick out pathological activity.</p>
+        <p>My interest in the brain started in a high school mental health club and became personal after a concussion in my freshman year of college, when exercise helped my recovery more than I expected. Around the same time I got hooked on data through fitness tracking, testing ideas on myself and watching the trends shift over weeks and months.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="papers">
+    <div class="wrap">
+      <h2>Papers</h2>
+      <ul class="list">
+        <li><span class="when">In prep</span><span class="what"><b>Deep learning for sleep staging from intracranial EEG</b><span>Working description, title to come.</span></span></li>
+        <li><span class="when">2024</span><span class="what"><b><a href="https://arxiv.org/abs/2409.01941" target="_blank" rel="noopener">Towards Leveraging Large Language Models for Automated Medical Q&amp;A Evaluation</a></b><span>Krolik, J., Mahal, H., Ahmad, F., Trivedi, G., &amp; Saket, B. arXiv:2409.01941.</span></span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="path">
+    <div class="wrap path-head">
+      <h2>Path</h2>
+      <div class="steps">
+        <button type="button" id="path-prev" aria-label="Earlier">&larr;</button>
+        <button type="button" id="path-next" aria-label="Later">&rarr;</button>
+      </div>
+    </div>
+    <div class="scroller" id="path-scroll" tabindex="0" role="group" aria-label="Experience, oldest to newest">
+      <ol class="path" id="path-list">
+        <svg aria-hidden="true"><path class="line"/><path class="tail"/></svg>
+        <li class="stop"><span class="track"><span class="dot"></span></span><div><span class="when">From Jan 2024</span><b>Undergraduate Research Assistant</b><span class="where">Brain ImPACT Lab, Northeastern</span></div></li>
+        <li class="stop"><span class="track"><span class="dot"></span></span><div><span class="when">May 2024 to Aug 2024</span><b>Product Manager Intern</b><span class="where">Suki AI, Redwood City</span></div></li>
+        <li class="stop"><span class="track"><span class="dot"></span></span><div><span class="when">May 2024 to Sept 2025</span><b>Computational Neuroscience Research Volunteer</b><span class="where">UCSF</span></div></li>
+        <li class="stop"><span class="track"><span class="dot"></span></span><div><span class="when">Aug 2024 to Dec 2024</span><b>Data Engineer</b><span class="where">MasterControl, Salt Lake City</span></div></li>
+        <li class="stop side"><span class="track"><span class="dot"></span></span><div><span class="when">May 2025</span><b>Graduated</b><span class="where">Northeastern University</span></div></li>
+        <li class="stop now"><span class="track"><span class="dot"></span></span><div><span class="when">Sept 2025 to now</span><b>Research Data Analyst</b><span class="where">UCSF, Dr. Joline Fan's lab</span></div></li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="wrap">
+      <h2>Contact</h2>
+      <ul class="contact">
+        <li>jackrkrolik@gmail.com</li>
+        <li><a href="https://www.linkedin.com/in/jack-krolik/" target="_blank" rel="noopener">LinkedIn</a></li>
+        <li><a href="https://github.com/jack-krolik" target="_blank" rel="noopener">GitHub</a></li>
+        <li><a href="https://themonthlyjack.substack.com/" target="_blank" rel="noopener">Substack</a></li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<script>
+/* The path: a still curve threaded left to right through each stop's dot. */
+(function () {
+  var list = document.getElementById('path-list'), scroller = document.getElementById('path-scroll');
+  if (!list || !scroller) return;
+  var svg = list.querySelector('svg'), line = svg.querySelector('.line'), tail = svg.querySelector('.tail');
+  var prev = document.getElementById('path-prev'), next = document.getElementById('path-next');
+  var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function build() {
+    var r = list.getBoundingClientRect();
+    if (!r.width) return;
+    var pts = Array.prototype.map.call(list.querySelectorAll('.dot'), function (d) {
+      var b = d.getBoundingClientRect();
+      return { x: b.left - r.left + b.width / 2, y: b.top - r.top + b.height / 2 };
+    });
+    if (pts.length < 2) return;
+    svg.setAttribute('viewBox', '0 0 ' + r.width + ' ' + r.height);
+    var d = 'M' + pts[0].x + ' ' + pts[0].y;
+    for (var i = 1; i < pts.length; i++) {
+      var p = pts[i - 1], q = pts[i], mx = (p.x + q.x) / 2;
+      d += ' C' + mx + ' ' + p.y + ',' + mx + ' ' + q.y + ',' + q.x + ' ' + q.y;
+    }
+    line.setAttribute('d', d);
+    var a = pts[pts.length - 1], ey = pts[pts.length - 2].y, ex = a.x + 220, tx = (a.x + ex) / 2;
+    tail.setAttribute('d', 'M' + a.x + ' ' + a.y + ' C' + tx + ' ' + a.y + ',' + tx + ' ' + ey + ',' + ex + ' ' + ey);
+    ends();
+  }
+  function ends() {
+    var max = scroller.scrollWidth - scroller.clientWidth;
+    prev.disabled = scroller.scrollLeft <= 2;
+    next.disabled = scroller.scrollLeft >= max - 2;
+  }
+  function step(dir) {
+    scroller.scrollBy({ left: dir * Math.max(236, scroller.clientWidth * 0.6), behavior: reduced ? 'auto' : 'smooth' });
+  }
+  prev.addEventListener('click', function () { step(-1); });
+  next.addEventListener('click', function () { step(1); });
+  scroller.addEventListener('scroll', ends, { passive: true });
+  scroller.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowLeft') { e.preventDefault(); step(-1); }
+    if (e.key === 'ArrowRight') { e.preventDefault(); step(1); }
+  });
+  if ('ResizeObserver' in window) { var ro = new ResizeObserver(build); ro.observe(list); ro.observe(scroller); } else window.addEventListener('resize', build);
+  var touched = false;
+  function toNewest() { if (!touched) { scroller.scrollLeft = scroller.scrollWidth; ends(); } }
+  ['pointerdown', 'wheel', 'keydown', 'touchstart'].forEach(function (n) {
+    scroller.addEventListener(n, function () { touched = true; }, { passive: true });
+  });
+  prev.addEventListener('click', function () { touched = true; });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { build(); toNewest(); });
+  build();
+  toNewest();
+})();
+
+/* Writing: show the newest posts from posts.json, which a scheduled job refreshes from the Substack feed. */
+(function () {
+  var list = document.getElementById('posts');
+  if (!list || !window.fetch) return;
+  var MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; }
+  fetch('posts.json', { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (posts) {
+    posts = (posts || []).filter(function (p) { return p && p.title && /^https:\/\//.test(p.url || ''); }).slice(0, 3);
+    if (!posts.length) return;
+    var frag = document.createDocumentFragment();
+    posts.forEach(function (p) {
+      var li = el('li'), m = /^(\d{4})-(\d{2})/.exec(p.date || '');
+      li.appendChild(el('span', 'when', m ? MONTHS[+m[2] - 1] + ' ' + m[1] : ''));
+      var what = el('span', 'what'), b = el('b'), a = el('a', '', p.title);
+      a.href = p.url; a.target = '_blank'; a.rel = 'noopener';
+      b.appendChild(a); what.appendChild(b);
+      if (p.subtitle) what.appendChild(el('span', '', p.subtitle));
+      li.appendChild(what); frag.appendChild(li);
+    });
+    list.replaceChildren(frag);
+  }).catch(function () { /* keep the posts already in the page */ });
+})();
+
+/* The living line. */
+(function () {
+  var canvas = document.getElementById('trace');
+  if (!canvas || !canvas.getContext) return;
+  var ctx = canvas.getContext('2d');
+  var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var w = 0, h = 0, px = null, presence = 0, visible = true, raf = 0, pulses = [], color = '#111';
+
+  function readColor() {
+    var c = getComputedStyle(document.documentElement).getPropertyValue('--trace').trim();
+    if (c) color = c;
+  }
+  function size() {
+    var r = canvas.getBoundingClientRect();
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    w = r.width; h = r.height;
+    canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    draw(performance.now());
+  }
+  function draw(now) {
+    var t = now / 1000;
+    presence += ((px === null ? 0.3 : 1) - presence) * 0.08;
+    var cx = px === null ? w * (0.5 + 0.36 * Math.sin(t * 0.25)) : px;
+    var spread = Math.max(60, w * 0.08);
+    pulses = pulses.filter(function (p) { return t - p.t < 3.5; });
+    ctx.clearRect(0, 0, w, h);
+    ctx.beginPath();
+    for (var x = 0; x <= w; x += 2) {
+      var d = (x - cx) / spread;
+      var bump = Math.exp(-d * d / 2) * presence;
+      var base = Math.sin(x * 0.021 + t * 1.3) * 0.5 + Math.sin(x * 0.053 - t * 2.1) * 0.3 + Math.sin(x * 0.11 + t * 3.4) * 0.2;
+      var burst = Math.sin(x * 0.33 - t * 9) * 0.65 + Math.sin(x * 0.19 + t * 6) * 0.35;
+      var y = h / 2 + base * (5 + 14 * bump) + burst * bump * h * 0.26;
+      for (var i = 0; i < pulses.length; i++) {
+        var age = t - pulses[i].t;
+        var off = Math.abs(x - pulses[i].x) - age * 520;
+        var e = off / 38;
+        y += Math.exp(-e * e) * Math.exp(-age * 1.1) * Math.sin(off * 0.2) * h * 0.34;
+      }
+      if (x === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+    }
+    ctx.lineWidth = 1.25; ctx.lineJoin = 'round'; ctx.strokeStyle = color;
+    ctx.stroke();
+  }
+  function loop(now) { draw(now); raf = visible ? requestAnimationFrame(loop) : 0; }
+  function start() { if (!reduced && !raf && visible) raf = requestAnimationFrame(loop); }
+  function localX(e) { return e.clientX - canvas.getBoundingClientRect().left; }
+
+  window.addEventListener('pointermove', function (e) {
+    var r = canvas.getBoundingClientRect();
+    px = (e.clientY > r.top - 60 && e.clientY < r.bottom + 60) ? localX(e) : null;
+    if (reduced) { presence = px === null ? 0.3 : 1; draw(0); }
+  });
+  document.addEventListener('pointerleave', function () { px = null; });
+  canvas.addEventListener('pointerdown', function (e) {
+    if (reduced) return;
+    pulses.push({ x: localX(e), t: performance.now() / 1000 });
+  });
+
+  if ('ResizeObserver' in window) new ResizeObserver(size).observe(canvas); else window.addEventListener('resize', size);
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (es) { visible = es[0].isIntersecting; start(); }).observe(canvas);
+  }
+  var mq = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)');
+  if (mq && mq.addEventListener) mq.addEventListener('change', function () { readColor(); draw(performance.now()); });
+  if ('MutationObserver' in window) {
+    new MutationObserver(function () { readColor(); draw(performance.now()); }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+  }
+
+  readColor();
+  size();
+  if (reduced) { presence = 0.6; draw(0); } else start();
+})();
+</script>
 </body>
 </html>
